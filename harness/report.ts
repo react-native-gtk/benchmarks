@@ -2,6 +2,7 @@
 
 import type {Implementation} from './implementations/index.ts';
 import type {Size} from './measure/size.ts';
+import type {AppTask} from './paths.ts';
 import {type Spread, spread} from './measure/stats.ts';
 
 /** What one run of one implementation measured. */
@@ -38,15 +39,15 @@ const SUMMED = [
 type Summed = (typeof SUMMED)[number];
 type Metric = {key: Summed; title: string; unit: string; digits: number};
 
-/** The table's metrics, with the task's, named `task`, if the app has one. */
-function metrics(task: string | null): Metric[] {
-  const taskMetrics: Metric[] =
-    task == null
-      ? []
-      : [
-          {key: 'taskMs', title: task, unit: 'ms', digits: 0},
-          {key: 'taskCpuMs', title: `${task} CPU`, unit: 'ms', digits: 0},
-        ];
+/** The table's metrics, with the task's, if the app has one. */
+function metrics(task: AppTask | null): Metric[] {
+  const taskMetrics: Metric[] = [];
+  if (task?.timed) {
+    taskMetrics.push({key: 'taskMs', title: task.name, unit: 'ms', digits: 0});
+  }
+  if (task != null) {
+    taskMetrics.push({key: 'taskCpuMs', title: `${task.name} CPU`, unit: 'ms', digits: 0});
+  }
   return [
     {key: 'firstFrameMs', title: 'First frame', unit: 'ms', digits: 0},
     {key: 'completeMs', title: 'Complete', unit: 'ms', digits: 0},
@@ -90,7 +91,7 @@ function signed(value: number, digits: number) {
 export function table(
   summary: Summary,
   implementations: Implementation[],
-  task: string | null,
+  task: AppTask | null,
 ): string {
   const [reference] = implementations;
   const columns = metrics(task);

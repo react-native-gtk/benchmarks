@@ -33,14 +33,26 @@ export function appPaths(app: string, implementation: string): AppPaths {
   };
 }
 
+/** A task the app does by itself once it has started. */
+export type AppTask = {
+  /** Its name, for the results' columns. */
+  name: string;
+  /**
+   * Whether how long it takes is a result, as for a sort; not for updates on
+   * a timer, which take as long as the timer says.
+   */
+  timed: boolean;
+};
+
 /**
- * The task the app does by itself once it has started, if any, by its name,
- * from apps/<app>/bench.json: {"task": "Sort"}.
+ * The task the app does by itself once it has started, if any, from
+ * apps/<app>/bench.json: {"task": "Sort"}, or {"task": "Updates", "timed": false}.
  */
-export function appTask(app: string): string | null {
+export function appTask(app: string): AppTask | null {
   const file = path.join(APPS_DIR, app, 'bench.json');
   if (!fs.existsSync(file)) {
     return null;
   }
-  return (JSON.parse(fs.readFileSync(file, 'utf8')) as {task?: string}).task ?? null;
+  const {task, timed} = JSON.parse(fs.readFileSync(file, 'utf8')) as {task?: string; timed?: boolean};
+  return task == null ? null : {name: task, timed: timed ?? true};
 }

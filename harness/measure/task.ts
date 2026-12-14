@@ -50,14 +50,21 @@ function cpuNs(pids: number[]): number {
   return total;
 }
 
-/** Waits for the started app to do its task, and until it is quiet again. */
-export async function awaitTask(automation: Automation, started: Started): Promise<Task> {
+/**
+ * Waits for the started app to do its task, and until it is quiet again.
+ * When the task is `timed`, finds when it started, to time it.
+ */
+export async function awaitTask(
+  automation: Automation,
+  started: Started,
+  timed: boolean,
+): Promise<Task> {
   const {pid} = started;
   const pids = processTree(pid);
   const cpuBefore = cpuMs(pid);
   const samples: {us: number; ns: number}[] = [{us: nowUs(), ns: cpuNs(pids)}];
   const deadline = samples[0].us + WAIT_MS * 1000;
-  let startUs: number | null = null;
+  let startUs: number | null = timed ? null : samples[0].us;
   while (startUs == null) {
     await pause(1);
     const sample = {us: nowUs(), ns: cpuNs(pids)};

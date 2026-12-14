@@ -29,7 +29,7 @@ import {type Task, awaitTask} from './measure/task.ts';
 import {cpuMs, pssMb, threadCpuMs} from './measure/process.ts';
 import {type Size, prefixSize} from './measure/size.ts';
 import {flag, listOption, option} from './options.ts';
-import {BUILD_DIR, RESULTS_DIR, appPaths, appTask, listApps} from './paths.ts';
+import {type AppTask, BUILD_DIR, RESULTS_DIR, appPaths, appTask, listApps} from './paths.ts';
 import {type Run, summarize, table} from './report.ts';
 
 const RUNS = Number(option('runs') ?? 10);
@@ -39,11 +39,11 @@ const SETTLE_MS = 1000;
 
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-async function measure(automation: Automation, argv: string[], hasTask: boolean): Promise<Run> {
+async function measure(automation: Automation, argv: string[], task: AppTask | null): Promise<Run> {
   const started = await launch(automation, argv, 'mutter');
   const {pid} = started;
   const threads = threadCpuMs(pid);
-  const task: Task | null = hasTask ? await awaitTask(automation, started) : null;
+  const done: Task | null = task != null ? await awaitTask(automation, started, task.timed) : null;
   await pause(SETTLE_MS);
   const memoryMb = pssMb(pid);
   const idleFrom = cpuMs(pid);
@@ -64,7 +64,7 @@ async function measure(automation: Automation, argv: string[], hasTask: boolean)
     idleCpuPercent: (idleCpuMs / IDLE_MS) * 100,
     idleFrames,
     threadCpuMs: threads,
-    ...task,
+    ...done,
   };
 }
 
@@ -119,7 +119,7 @@ async function benchmark(app: string, implementations: Implementation[]) {
     for (let round = 0; round <= RUNS; round++) {
       console.log(`${app}: ${round === 0 ? 'warming up' : `run ${round} of ${RUNS}`}`);
       for (const implementation of implementations) {
-        const result = await measure(automation, implementation.command(appPaths(app, implementation.id)), task != null);
+        const result = await measure(automation, implementation.command(appPaths(app, implementation.id)), task);
         if (round > 0) {
           runs[implementation.id].push(result);
         }

@@ -39,8 +39,9 @@ export async function compareLooks(
       implementation.command(appPaths(app, implementation.id)),
       'automation',
     );
-    if (appTask(app) != null) {
-      await awaitTask(automation, started);
+    const task = appTask(app);
+    if (task != null) {
+      await awaitTask(automation, started, task.timed);
     }
     const shot = await automation.request('screenshot', {area: 'window', timeoutMs: 10_000});
     await close(automation);
