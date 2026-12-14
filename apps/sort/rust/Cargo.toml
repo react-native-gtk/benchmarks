@@ -1,0 +1,10 @@
+[package]
+name = "sort"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_10", "gtk_v4_18"] }
+
+[build-dependencies]
+glib-build-tools = "0.22"

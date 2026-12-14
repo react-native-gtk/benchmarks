@@ -1,7 +1,7 @@
 /**
  * Whether every implementation of an app looks the same: a screenshot of each
- * window, on the automation tool's own compositor, compared pixel by pixel
- * with the first implementation's, C's.
+ * window, on the automation tool's own compositor, once it has done its task
+ * if it has one, compared pixel by pixel with the first implementation's, C's.
  */
 
 import fs from 'node:fs';
@@ -13,7 +13,8 @@ import {PNG} from 'pngjs';
 
 import type {Implementation} from './implementations/index.ts';
 import {close, launch} from './measure/launch.ts';
-import {appPaths} from './paths.ts';
+import {awaitTask} from './measure/task.ts';
+import {appPaths, appTask} from './paths.ts';
 
 // How far apart two pixels' colors may be, from 0 to 1, before they differ.
 const THRESHOLD = 0.1;
@@ -33,7 +34,14 @@ export async function compareLooks(
   fs.mkdirSync(dir, {recursive: true});
   const images = new Map<string, PNG>();
   for (const implementation of implementations) {
-    await launch(automation, implementation.command(appPaths(app, implementation.id)), 'automation');
+    const started = await launch(
+      automation,
+      implementation.command(appPaths(app, implementation.id)),
+      'automation',
+    );
+    if (appTask(app) != null) {
+      await awaitTask(automation, started);
+    }
     const shot = await automation.request('screenshot', {area: 'window', timeoutMs: 10_000});
     await close(automation);
     const file = path.join(dir, `${implementation.id}.png`);

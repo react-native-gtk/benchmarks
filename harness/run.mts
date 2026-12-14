@@ -25,23 +25,25 @@ import {type Implementation, implementationsNamed} from './implementations/index
 import {compareLooks} from './looks.ts';
 import {frameworks, machine} from './machine.ts';
 import {close, launch} from './measure/launch.ts';
+import {type Task, awaitTask} from './measure/task.ts';
 import {cpuMs, pssMb, threadCpuMs} from './measure/process.ts';
 import {type Size, prefixSize} from './measure/size.ts';
 import {flag, listOption, option} from './options.ts';
-import {BUILD_DIR, RESULTS_DIR, appPaths, listApps} from './paths.ts';
+import {BUILD_DIR, RESULTS_DIR, appPaths, appTask, listApps} from './paths.ts';
 import {type Run, summarize, table} from './report.ts';
 
 const RUNS = Number(option('runs') ?? 10);
 const IDLE_MS = Number(option('idle') ?? 10_000);
-// How long after it is complete the app's memory is measured.
+// How long after it is complete, and has done its task, the app's memory is measured.
 const SETTLE_MS = 1000;
 
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-async function measure(automation: Automation, argv: string[]): Promise<Run> {
+async function measure(automation: Automation, argv: string[], hasTask: boolean): Promise<Run> {
   const started = await launch(automation, argv, 'mutter');
   const {pid} = started;
   const threads = threadCpuMs(pid);
+  const task: Task | null = hasTask ? await awaitTask(automation, started) : null;
   await pause(SETTLE_MS);
   const memoryMb = pssMb(pid);
   const idleFrom = cpuMs(pid);
@@ -62,6 +64,7 @@ async function measure(automation: Automation, argv: string[]): Promise<Run> {
     idleCpuPercent: (idleCpuMs / IDLE_MS) * 100,
     idleFrames,
     threadCpuMs: threads,
+    ...task,
   };
 }
 
@@ -82,6 +85,7 @@ function resultsDir(app: string, cpu: string | null): string {
 }
 
 async function benchmark(app: string, implementations: Implementation[]) {
+  const task = appTask(app);
   for (const implementation of implementations) {
     const {prefix} = appPaths(app, implementation.id);
     if (!fs.existsSync(prefix)) {
@@ -115,7 +119,7 @@ async function benchmark(app: string, implementations: Implementation[]) {
     for (let round = 0; round <= RUNS; round++) {
       console.log(`${app}: ${round === 0 ? 'warming up' : `run ${round} of ${RUNS}`}`);
       for (const implementation of implementations) {
-        const result = await measure(automation, implementation.command(appPaths(app, implementation.id)));
+        const result = await measure(automation, implementation.command(appPaths(app, implementation.id)), task != null);
         if (round > 0) {
           runs[implementation.id].push(result);
         }
@@ -123,7 +127,7 @@ async function benchmark(app: string, implementations: Implementation[]) {
     }
 
     const summary = summarize(runs, sizes);
-    const markdown = table(summary, implementations);
+    const markdown = table(summary, implementations, task);
     const write = (file: string, value: unknown) =>
       fs.writeFileSync(path.join(dir, file), `${JSON.stringify(value, null, 2)}\n`);
     write('machine.json', {...system, frameworks: frameworks(app)});

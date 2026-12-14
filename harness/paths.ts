@@ -32,3 +32,15 @@ export function appPaths(app: string, implementation: string): AppPaths {
     prefix: path.join(BUILD_DIR, app, implementation),
   };
 }
+
+/**
+ * The task the app does by itself once it has started, if any, by its name,
+ * from apps/<app>/bench.json: {"task": "Sort"}.
+ */
+export function appTask(app: string): string | null {
+  const file = path.join(APPS_DIR, app, 'bench.json');
+  if (!fs.existsSync(file)) {
+    return null;
+  }
+  return (JSON.parse(fs.readFileSync(file, 'utf8')) as {task?: string}).task ?? null;
+}

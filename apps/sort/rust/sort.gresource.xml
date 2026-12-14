@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/dev/reactnativegtk/Benchmarks/Sort/Rust/icons/scalable/actions">
+    <file preprocess="xml-stripblanks">list-briefcase-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-clock-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-compass-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-computer-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-contact-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-floppy-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-folder-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-inbox-symbolic.svg</file>
+  </gresource>
+</gresources>

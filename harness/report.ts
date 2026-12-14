@@ -15,19 +15,51 @@ export type Run = {
   idleFrames: number;
   /** CPU time to start, by thread, for a closer look. */
   threadCpuMs: Record<string, number>;
+  /** The task the app does by itself once it has started, if it has one. */
+  taskMs?: number;
+  taskCpuMs?: number;
+  taskFrames?: number;
 };
 
-const METRICS = [
-  {key: 'firstFrameMs', title: 'First frame', unit: 'ms', digits: 0},
-  {key: 'completeMs', title: 'Complete', unit: 'ms', digits: 0},
-  {key: 'startupCpuMs', title: 'Startup CPU', unit: 'ms', digits: 0},
-  {key: 'memoryMb', title: 'Memory', unit: 'MiB', digits: 1},
-  {key: 'idleCpuPercent', title: 'Idle CPU', unit: '%', digits: 2},
+// What the summary holds a spread of, of every run.
+const SUMMED = [
+  'firstFrameMs',
+  'completeMs',
+  'framesPresented',
+  'startupCpuMs',
+  'taskMs',
+  'taskCpuMs',
+  'taskFrames',
+  'memoryMb',
+  'idleCpuPercent',
+  'idleFrames',
 ] as const;
+
+type Summed = (typeof SUMMED)[number];
+type Metric = {key: Summed; title: string; unit: string; digits: number};
+
+/** The table's metrics, with the task's, named `task`, if the app has one. */
+function metrics(task: string | null): Metric[] {
+  const taskMetrics: Metric[] =
+    task == null
+      ? []
+      : [
+          {key: 'taskMs', title: task, unit: 'ms', digits: 0},
+          {key: 'taskCpuMs', title: `${task} CPU`, unit: 'ms', digits: 0},
+        ];
+  return [
+    {key: 'firstFrameMs', title: 'First frame', unit: 'ms', digits: 0},
+    {key: 'completeMs', title: 'Complete', unit: 'ms', digits: 0},
+    {key: 'startupCpuMs', title: 'Startup CPU', unit: 'ms', digits: 0},
+    ...taskMetrics,
+    {key: 'memoryMb', title: 'Memory', unit: 'MiB', digits: 1},
+    {key: 'idleCpuPercent', title: 'Idle CPU', unit: '%', digits: 2},
+  ];
+}
 
 export type Summary = Record<
   string,
-  Record<(typeof METRICS)[number]['key'] | 'framesPresented' | 'idleFrames', Spread> & {size: Size}
+  Partial<Record<Summed, Spread>> & {size: Size}
 >;
 
 export function summarize(
@@ -36,20 +68,10 @@ export function summarize(
 ): Summary {
   return Object.fromEntries(
     Object.entries(runs).map(([id, results]) => {
-      const of = (key: keyof Run) => spread(results.map(result => result[key] as number));
-      return [
-        id,
-        {
-          firstFrameMs: of('firstFrameMs'),
-          completeMs: of('completeMs'),
-          framesPresented: of('framesPresented'),
-          startupCpuMs: of('startupCpuMs'),
-          memoryMb: of('memoryMb'),
-          idleCpuPercent: of('idleCpuPercent'),
-          idleFrames: of('idleFrames'),
-          size: sizes[id],
-        },
-      ];
+      const spreads = SUMMED.filter(key => results.every(result => result[key] != null)).map(
+        key => [key, spread(results.map(result => result[key]!))],
+      );
+      return [id, {...Object.fromEntries(spreads), size: sizes[id]}];
     }),
   );
 }
@@ -65,11 +87,16 @@ function signed(value: number, digits: number) {
  * A table of the medians, with the middle half of the runs in brackets, and
  * each implementation's difference from the first, C.
  */
-export function table(summary: Summary, implementations: Implementation[]): string {
+export function table(
+  summary: Summary,
+  implementations: Implementation[],
+  task: string | null,
+): string {
   const [reference] = implementations;
+  const columns = metrics(task);
   const header = [
     '',
-    ...METRICS.map(metric => `${metric.title} (${metric.unit})`),
+    ...columns.map(metric => `${metric.title} (${metric.unit})`),
     'Size (MiB)',
   ];
   const rows = implementations
@@ -77,12 +104,13 @@ export function table(summary: Summary, implementations: Implementation[]): stri
     .map(implementation => {
       const results = summary[implementation.id];
       const base = summary[reference.id];
-      const cells = METRICS.map(({key, digits}) => {
-        const {median, p25, p75} = results[key];
+      const cells = columns.map(({key, digits}) => {
+        const {median, p25, p75} = results[key]!;
         const range = `${fixed(median, digits)} [${fixed(p25, digits)}–${fixed(p75, digits)}]`;
-        return implementation === reference || base == null
+        const baseSpread = base?.[key];
+        return implementation === reference || baseSpread == null
           ? range
-          : `${range}, ${signed(median - base[key].median, digits)}`;
+          : `${range}, ${signed(median - baseSpread.median, digits)}`;
       });
       const {totalMb, runtimeMb} = results.size;
       const size =
