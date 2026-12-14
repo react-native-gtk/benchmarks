@@ -21,7 +21,7 @@ const METRICS = [
   {key: 'firstFrameMs', title: 'First frame', unit: 'ms', digits: 0},
   {key: 'completeMs', title: 'Complete', unit: 'ms', digits: 0},
   {key: 'startupCpuMs', title: 'Startup CPU', unit: 'ms', digits: 0},
-  {key: 'memoryMb', title: 'Memory (PSS)', unit: 'MiB', digits: 1},
+  {key: 'memoryMb', title: 'Memory', unit: 'MiB', digits: 1},
   {key: 'idleCpuPercent', title: 'Idle CPU', unit: '%', digits: 2},
 ] as const;
 
