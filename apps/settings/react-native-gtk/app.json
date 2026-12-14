@@ -1,0 +1,9 @@
+{
+  "name": "settings",
+  "displayName": "Settings",
+  "version": "0.1.0",
+  "gtk": {
+    "applicationId": "dev.reactnativegtk.Benchmarks.Settings.ReactNativeGtk",
+    "window": {"width": 800, "height": 600}
+  }
+}

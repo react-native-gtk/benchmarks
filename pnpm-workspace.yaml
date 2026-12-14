@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@react-native-gtk/automation-linux-x64@0.89.0-alpha.2'
+  - '@react-native-gtk/automation@0.89.0-alpha.2'

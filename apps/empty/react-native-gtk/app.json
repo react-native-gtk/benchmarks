@@ -1,0 +1,9 @@
+{
+  "name": "empty",
+  "displayName": "Empty",
+  "version": "0.1.0",
+  "gtk": {
+    "applicationId": "dev.reactnativegtk.Benchmarks.Empty.ReactNativeGtk",
+    "window": {"width": 800, "height": 600}
+  }
+}

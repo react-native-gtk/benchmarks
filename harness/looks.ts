@@ -1,0 +1,63 @@
+/**
+ * Whether every implementation of an app looks the same: a screenshot of each
+ * window, on the automation tool's own compositor, compared pixel by pixel
+ * with the first implementation's, C's.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+import type {Automation} from '@react-native-gtk/automation';
+import pixelmatch from 'pixelmatch';
+import {PNG} from 'pngjs';
+
+import type {Implementation} from './implementations/index.ts';
+import {close, launch} from './measure/launch.ts';
+import {appPaths} from './paths.ts';
+
+// How far apart two pixels' colors may be, from 0 to 1, before they differ.
+const THRESHOLD = 0.1;
+
+export type Looks = Record<string, {differingPixels: number}>;
+
+/** Screenshots each implementation of `app` into `dir`, with a diff of each from the first. */
+export async function compareLooks(
+  automation: Automation,
+  app: string,
+  implementations: Implementation[],
+  dir: string,
+): Promise<Looks> {
+  fs.mkdirSync(dir, {recursive: true});
+  const images = new Map<string, PNG>();
+  for (const implementation of implementations) {
+    await launch(automation, implementation.command(appPaths(app, implementation.id)), 'automation');
+    const shot = await automation.request('screenshot', {area: 'window', timeoutMs: 10_000});
+    await close(automation);
+    const file = path.join(dir, `${implementation.id}.png`);
+    fs.writeFileSync(file, Buffer.from(shot.png, 'base64'));
+    images.set(implementation.id, PNG.sync.read(fs.readFileSync(file)));
+  }
+  const [reference, ...others] = implementations;
+  const expected = images.get(reference.id)!;
+  const looks: Looks = {[reference.id]: {differingPixels: 0}};
+  for (const implementation of others) {
+    const actual = images.get(implementation.id)!;
+    if (actual.width !== expected.width || actual.height !== expected.height) {
+      looks[implementation.id] = {differingPixels: expected.width * expected.height};
+      continue;
+    }
+    const diff = new PNG({width: expected.width, height: expected.height});
+    looks[implementation.id] = {
+      differingPixels: pixelmatch(
+        expected.data,
+        actual.data,
+        diff.data,
+        expected.width,
+        expected.height,
+        {threshold: THRESHOLD},
+      ),
+    };
+    fs.writeFileSync(path.join(dir, `${implementation.id}-diff.png`), PNG.sync.write(diff));
+  }
+  return looks;
+}
