@@ -4,8 +4,9 @@
  * they look the same, on the automation tool's compositor.
  *
  * Usage: node harness/run.mts [--app=NAME,…] [--impl=ID,…] [--runs=N]
- *        [--idle=MS] [--save [--label=NAME]]
+ *        [--idle=MS] [--looks] [--save [--label=NAME]]
  *
+ * --looks  Only compares how they look.
  * --runs   Runs of each implementation, after one that warms the caches and
  *          doesn't count (default 10). Implementations take turns, run by
  *          run, so that what changes on the machine meanwhile affects each.
@@ -99,11 +100,15 @@ async function benchmark(app: string, implementations: Implementation[]) {
   try {
     console.log(`\n${app}: comparing how they look`);
     const looks = await compareLooks(automation, app, implementations, path.join(dir, 'looks'));
-    const different = Object.entries(looks).filter(([, {differingPixels}]) => differingPixels > 0);
+    const different = Object.entries(looks).filter(([, {same}]) => !same);
     if (different.length > 0) {
       throw new Error(
         `${app} looks different in ${different.map(([id, {differingPixels}]) => `${id} (${differingPixels} pixels)`).join(', ')}: see ${path.join(dir, 'looks')}`,
       );
+    }
+    if (flag('looks')) {
+      console.log(`${app} looks the same in each: see ${path.join(dir, 'looks')}`);
+      return;
     }
 
     const runs: Record<string, Run[]> = Object.fromEntries(implementations.map(each => [each.id, []]));

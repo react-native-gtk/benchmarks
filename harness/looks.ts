@@ -17,8 +17,11 @@ import {appPaths} from './paths.ts';
 
 // How far apart two pixels' colors may be, from 0 to 1, before they differ.
 const THRESHOLD = 0.1;
+// How many of the window's pixels may differ, as a share: text laid out
+// separately can place a glyph a fraction of a pixel apart, which no one sees.
+const MAXIMUM_DIFFERING_SHARE = 0.0001;
 
-export type Looks = Record<string, {differingPixels: number}>;
+export type Looks = Record<string, {differingPixels: number; same: boolean}>;
 
 /** Screenshots each implementation of `app` into `dir`, with a diff of each from the first. */
 export async function compareLooks(
@@ -39,24 +42,24 @@ export async function compareLooks(
   }
   const [reference, ...others] = implementations;
   const expected = images.get(reference.id)!;
-  const looks: Looks = {[reference.id]: {differingPixels: 0}};
+  const looks: Looks = {[reference.id]: {differingPixels: 0, same: true}};
+  const allowed = expected.width * expected.height * MAXIMUM_DIFFERING_SHARE;
   for (const implementation of others) {
     const actual = images.get(implementation.id)!;
     if (actual.width !== expected.width || actual.height !== expected.height) {
-      looks[implementation.id] = {differingPixels: expected.width * expected.height};
+      looks[implementation.id] = {differingPixels: expected.width * expected.height, same: false};
       continue;
     }
     const diff = new PNG({width: expected.width, height: expected.height});
-    looks[implementation.id] = {
-      differingPixels: pixelmatch(
-        expected.data,
-        actual.data,
-        diff.data,
-        expected.width,
-        expected.height,
-        {threshold: THRESHOLD},
-      ),
-    };
+    const differingPixels = pixelmatch(
+      expected.data,
+      actual.data,
+      diff.data,
+      expected.width,
+      expected.height,
+      {threshold: THRESHOLD},
+    );
+    looks[implementation.id] = {differingPixels, same: differingPixels <= allowed};
     fs.writeFileSync(path.join(dir, `${implementation.id}-diff.png`), PNG.sync.write(diff));
   }
   return looks;

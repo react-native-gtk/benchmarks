@@ -10,8 +10,9 @@ The same GNOME apps, written four ways, and what each way costs on top of GTK:
 
 Every implementation draws real GTK and libadwaita widgets, so what differs between them is only the
 language and the framework. Each is written the way that framework's own documentation writes
-apps, and each app's implementations look the same, to the pixel: the benchmark checks that before
-it measures anything.
+apps, and each app's implementations look the same: the benchmark compares their screenshots,
+pixel by pixel, before it measures anything, and stops if more than 0.01% of the pixels differ,
+as text can place a glyph a fraction of a pixel apart.
 
 ## Apps
 
@@ -19,6 +20,7 @@ it measures anything.
 | --- | --- |
 | [Empty](apps/empty/SPEC.md) | A window with a header bar: each framework's fixed cost |
 | [Settings](apps/settings/SPEC.md) | A settings page of 50 switch rows in 5 groups |
+| [List](apps/list/SPEC.md) | A list of 10,000 rows, each with an icon, a title and a subtitle |
 
 ## What Is Measured
 
