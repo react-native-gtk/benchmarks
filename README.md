@@ -33,7 +33,7 @@ time and memory from `/proc`.
 | Measure | What it is |
 | --- | --- |
 | First frame | From the app's process starting until the compositor presented its first frame |
-| Complete | Until the compositor presented the last frame before the app went quiet: the window in full, which can be later than the first frame when that frame is empty |
+| Complete | Until the compositor presented the last frame before the app went quiet, drawing nothing and using no CPU for 500 ms: the window in full, which can be later than the first frame when that frame is empty, and the app done starting, which can be later still when it goes on working after the window looks complete, as React Native's `FlatList` renders rows below the window, ahead of scrolling |
 | Startup CPU | The CPU time the app used until then, in all its threads |
 | Memory | Its proportional set size (PSS), 1 second later: its own memory, and its share of what it shares with other processes, such as GTK |
 | Idle CPU | The CPU time it used over the next 10 seconds, doing nothing |
