@@ -10,7 +10,9 @@
  * --runs   Runs of each implementation, after one that warms the caches and
  *          doesn't count (default 10). Implementations take turns, run by
  *          run, so that what changes on the machine meanwhile affects each.
- * --idle   How long to measure the idle app's CPU time, in ms (default 10000).
+ * --idle   How long to measure the idle app's CPU time, in ms (default 10000),
+ *          in the last run only: an idle app's CPU time hardly varies, and
+ *          measuring it in every run would take most of the time.
  * --save   Writes the results to results/<app>/<date>-<label>, to publish,
  *          rather than build/results/<app>.
  * --label  Names the machine in --save's directory (default: its CPU).
@@ -39,21 +41,37 @@ const SETTLE_MS = 1000;
 
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-async function measure(automation: Automation, argv: string[], task: AppTask | null): Promise<Run> {
+/** The idle app's CPU time, as a share of IDLE_MS, and the frames it presented meanwhile. */
+async function measureIdle(
+  automation: Automation,
+  pid: number,
+  startMarks: Parameters<typeof frames>[0],
+  nextMark: number,
+): Promise<Pick<Run, 'idleCpuPercent' | 'idleFrames'>> {
+  const idleFrom = cpuMs(pid);
+  const idleSinceUs = Number(process.hrtime.bigint() / 1000n);
+  await pause(IDLE_MS);
+  const idleCpuMs = cpuMs(pid) - idleFrom;
+  const {marks} = await automation.request('marks', {from: nextMark});
+  const idleFrames = frames([...startMarks, ...marks], pid).filter(
+    frame => frame.presentedUs != null && frame.presentedUs > idleSinceUs,
+  ).length;
+  return {idleCpuPercent: (idleCpuMs / IDLE_MS) * 100, idleFrames};
+}
+
+async function measure(
+  automation: Automation,
+  argv: string[],
+  task: AppTask | null,
+  idle: boolean,
+): Promise<Run> {
   const started = await launch(automation, argv, 'mutter');
   const {pid} = started;
   const threads = threadCpuMs(pid);
   const done: Task | null = task != null ? await awaitTask(automation, started, task.timed) : null;
   await pause(SETTLE_MS);
   const memoryMb = pssMb(pid);
-  const idleFrom = cpuMs(pid);
-  const idleSinceUs = Number(process.hrtime.bigint() / 1000n);
-  await pause(IDLE_MS);
-  const idleCpuMs = cpuMs(pid) - idleFrom;
-  const {marks} = await automation.request('marks', {from: started.nextMark});
-  const idleFrames = frames([...started.marks, ...marks], pid).filter(
-    frame => frame.presentedUs != null && frame.presentedUs > idleSinceUs,
-  ).length;
+  const idleRun = idle ? await measureIdle(automation, pid, started.marks, started.nextMark) : null;
   await close(automation);
   return {
     firstFrameMs: started.firstFrameMs,
@@ -61,8 +79,7 @@ async function measure(automation: Automation, argv: string[], task: AppTask | n
     framesPresented: started.framesPresented,
     startupCpuMs: started.startupCpuMs,
     memoryMb,
-    idleCpuPercent: (idleCpuMs / IDLE_MS) * 100,
-    idleFrames,
+    ...idleRun,
     threadCpuMs: threads,
     ...done,
   };
@@ -119,7 +136,8 @@ async function benchmark(app: string, implementations: Implementation[]) {
     for (let round = 0; round <= RUNS; round++) {
       console.log(`${app}: ${round === 0 ? 'warming up' : `run ${round} of ${RUNS}`}`);
       for (const implementation of implementations) {
-        const result = await measure(automation, implementation.command(appPaths(app, implementation.id)), task);
+        const command = implementation.command(appPaths(app, implementation.id));
+        const result = await measure(automation, command, task, round === RUNS);
         if (round > 0) {
           runs[implementation.id].push(result);
         }

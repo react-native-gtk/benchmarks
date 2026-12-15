@@ -12,8 +12,9 @@ export type Run = {
   framesPresented: number;
   startupCpuMs: number;
   memoryMb: number;
-  idleCpuPercent: number;
-  idleFrames: number;
+  /** Measured in the last run only. */
+  idleCpuPercent?: number;
+  idleFrames?: number;
   /** CPU time to start, by thread, for a closer look. */
   threadCpuMs: Record<string, number>;
   /** The task the app does by itself once it has started, if it has one. */
@@ -37,7 +38,8 @@ const SUMMED = [
 ] as const;
 
 type Summed = (typeof SUMMED)[number];
-type Metric = {key: Summed; title: string; unit: string; digits: number};
+/** `once`: measured in one run, so shown without the middle half. */
+type Metric = {key: Summed; title: string; unit: string; digits: number; once?: boolean};
 
 /** The table's metrics, with the task's, if the app has one. */
 function metrics(task: AppTask | null): Metric[] {
@@ -54,7 +56,7 @@ function metrics(task: AppTask | null): Metric[] {
     {key: 'startupCpuMs', title: 'Startup CPU', unit: 'ms', digits: 0},
     ...taskMetrics,
     {key: 'memoryMb', title: 'Memory', unit: 'MiB', digits: 1},
-    {key: 'idleCpuPercent', title: 'Idle CPU', unit: '%', digits: 2},
+    {key: 'idleCpuPercent', title: 'Idle CPU', unit: '%', digits: 2, once: true},
   ];
 }
 
@@ -69,9 +71,10 @@ export function summarize(
 ): Summary {
   return Object.fromEntries(
     Object.entries(runs).map(([id, results]) => {
-      const spreads = SUMMED.filter(key => results.every(result => result[key] != null)).map(
-        key => [key, spread(results.map(result => result[key]!))],
-      );
+      // Of the runs that measured it: idle CPU is measured in the last run only.
+      const spreads = SUMMED.map(key => [key, results.flatMap(result => result[key] ?? [])] as const)
+        .filter(([, values]) => values.length > 0)
+        .map(([key, values]) => [key, spread(values)]);
       return [id, {...Object.fromEntries(spreads), size: sizes[id]}];
     }),
   );
@@ -80,7 +83,8 @@ export function summarize(
 const fixed = (value: number, digits: number) => value.toFixed(digits);
 
 function signed(value: number, digits: number) {
-  const text = fixed(value, digits);
+  // A difference that rounds to zero is 0, not -0.
+  const text = fixed(value, digits).replace(/^-(?=[0.]+$)/, '');
   return value > 0 ? `+${text}` : text;
 }
 
@@ -105,9 +109,11 @@ export function table(
     .map(implementation => {
       const results = summary[implementation.id];
       const base = summary[reference.id];
-      const cells = columns.map(({key, digits}) => {
+      const cells = columns.map(({key, digits, once}) => {
         const {median, p25, p75} = results[key]!;
-        const range = `${fixed(median, digits)} [${fixed(p25, digits)}–${fixed(p75, digits)}]`;
+        const range = once
+          ? fixed(median, digits)
+          : `${fixed(median, digits)} [${fixed(p25, digits)}–${fixed(p75, digits)}]`;
         const baseSpread = base?.[key];
         return implementation === reference || baseSpread == null
           ? range
