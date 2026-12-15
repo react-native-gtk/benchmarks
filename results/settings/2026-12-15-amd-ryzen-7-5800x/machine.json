@@ -1,0 +1,53 @@
+{
+  "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+  "threads": 16,
+  "governor": "powersave",
+  "memoryGb": 15.5,
+  "gpus": [
+    {
+      "card": "card1",
+      "vendor": "0x1002",
+      "device": "0x73ff",
+      "driver": "amdgpu"
+    }
+  ],
+  "kernel": "7.3.8-300.fc45.x86_64",
+  "system": "Fedora Linux 45 (Toolbx Container Image)",
+  "host": "Fedora Linux 45.20261213.0 (Silverblue)",
+  "packages": {
+    "gtk4": "4.24.2-2.fc45",
+    "libadwaita": "1.10.0-2.fc45",
+    "glib2": "2.90.2-1.fc45",
+    "mutter": "51.2-1.fc45",
+    "mesa-dri-drivers": "26.2.8-1.fc45",
+    "mesa-vulkan-drivers": "26.2.8-1.fc45"
+  },
+  "tools": {
+    "node": "v26.15.0",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "clang": "clang version 23.1.6 (Fedora 23.1.6-1.fc45)",
+    "gcc": "16.2.1",
+    "meson": "1.12.1",
+    "automation": "0.89.0-alpha.2"
+  },
+  "frameworks": {
+    "rust": {
+      "glib": "0.22.11",
+      "gtk4": "0.11.5",
+      "libadwaita": "0.9.2"
+    },
+    "react-native-gtk": {
+      "@react-native-gtk/gtk": "0.89.0-alpha.2",
+      "@react-native-gtk/adwaita": "0.89.0-alpha.2",
+      "@react-native-gtk/host-linux-x64": "0.89.0-alpha.2",
+      "react-native": "0.89.0",
+      "react": "19.3.0"
+    },
+    "gtkx": {
+      "@gtkx/react": "2.4.0",
+      "@gtkx/native": "2.4.0",
+      "@gtkx/cli": "2.4.0",
+      "react": "19.3.1"
+    }
+  }
+}

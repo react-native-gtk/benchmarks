@@ -1,0 +1,831 @@
+{
+  "c": [
+    {
+      "firstFrameMs": 264.0545560002327,
+      "completeMs": 264.0545560002327,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.455078125,
+      "threadCpuMs": {
+        "empty": 245.902219,
+        "pool-spawner": 0.10146,
+        "gmain": 0.03637,
+        "gdbus": 1.816613,
+        "[pango] fontcon": 5.63473,
+        "pool-0": 0.297282,
+        "empty:disk$0": 1.265904,
+        "empty:disk$1": 0.920573,
+        "empty:disk$2": 0.672001,
+        "empty:disk$3": 0.669791
+      }
+    },
+    {
+      "firstFrameMs": 260.1964530000687,
+      "completeMs": 260.1964530000687,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.9736328125,
+      "threadCpuMs": {
+        "empty": 245.930723,
+        "pool-spawner": 0.10332,
+        "gmain": 0.04223,
+        "gdbus": 1.789974,
+        "[pango] fontcon": 5.65255,
+        "pool-0": 0.283621,
+        "empty:disk$0": 1.409322,
+        "empty:disk$1": 0.963361,
+        "empty:disk$2": 0.7927099999999999,
+        "empty:disk$3": 0.588291
+      }
+    },
+    {
+      "firstFrameMs": 268.29800299978257,
+      "completeMs": 268.29800299978257,
+      "framesPresented": 1,
+      "startupCpuMs": 240,
+      "memoryMb": 103.744140625,
+      "threadCpuMs": {
+        "empty": 246.205323,
+        "pool-spawner": 0.09847,
+        "gmain": 0.03757,
+        "gdbus": 1.732723,
+        "[pango] fontcon": 6.017532,
+        "pool-0": 0.295411,
+        "empty:disk$0": 1.734042,
+        "empty:disk$1": 0.69355,
+        "empty:disk$2": 0.6600699999999999,
+        "empty:disk$3": 0.6247510000000001
+      }
+    },
+    {
+      "firstFrameMs": 264.38626700019836,
+      "completeMs": 264.38626700019836,
+      "framesPresented": 1,
+      "startupCpuMs": 240,
+      "memoryMb": 103.93359375,
+      "threadCpuMs": {
+        "empty": 245.473973,
+        "pool-spawner": 0.10245,
+        "gmain": 0.04774,
+        "gdbus": 1.756665,
+        "[pango] fontcon": 5.59947,
+        "pool-0": 0.28399,
+        "empty:disk$0": 1.873954,
+        "empty:disk$1": 0.7625500000000001,
+        "empty:disk$2": 0.7425710000000001,
+        "empty:disk$3": 0.65269
+      }
+    },
+    {
+      "firstFrameMs": 261.6060989999771,
+      "completeMs": 261.6060989999771,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.6923828125,
+      "threadCpuMs": {
+        "empty": 247.417846,
+        "pool-spawner": 0.10806,
+        "gmain": 0.04128,
+        "gdbus": 1.811042,
+        "[pango] fontcon": 5.970591,
+        "pool-0": 0.29782,
+        "empty:disk$0": 1.484755,
+        "empty:disk$1": 0.716532,
+        "empty:disk$2": 0.924311,
+        "empty:disk$3": 0.460951
+      }
+    },
+    {
+      "firstFrameMs": 261.0849289999008,
+      "completeMs": 261.0849289999008,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.3740234375,
+      "threadCpuMs": {
+        "empty": 247.386664,
+        "pool-spawner": 0.11822,
+        "gmain": 0.03647,
+        "gdbus": 1.757485,
+        "[pango] fontcon": 5.56879,
+        "pool-0": 0.295541,
+        "empty:disk$0": 1.705236,
+        "empty:disk$1": 0.739392,
+        "empty:disk$2": 0.7676829999999999,
+        "empty:disk$3": 0.674892
+      }
+    },
+    {
+      "firstFrameMs": 264.0239629998207,
+      "completeMs": 264.0239629998207,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.658203125,
+      "threadCpuMs": {
+        "empty": 246.336822,
+        "pool-spawner": 0.119001,
+        "gmain": 0.039,
+        "gdbus": 1.798954,
+        "[pango] fontcon": 5.842141,
+        "pool-0": 0.303972,
+        "empty:disk$0": 1.407605,
+        "empty:disk$1": 1.042924,
+        "empty:disk$2": 0.7256429999999999,
+        "empty:disk$3": 0.44645100000000004
+      }
+    },
+    {
+      "firstFrameMs": 261.25226800012587,
+      "completeMs": 261.25226800012587,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.6806640625,
+      "threadCpuMs": {
+        "empty": 247.081069,
+        "pool-spawner": 0.11508,
+        "gmain": 0.03701,
+        "gdbus": 1.807734,
+        "[pango] fontcon": 5.809931,
+        "pool-0": 0.30924,
+        "empty:disk$0": 1.56066,
+        "empty:disk$1": 0.874252,
+        "empty:disk$2": 0.856811,
+        "empty:disk$3": 0.43427
+      }
+    },
+    {
+      "firstFrameMs": 273.5390890002251,
+      "completeMs": 273.5390890002251,
+      "framesPresented": 1,
+      "startupCpuMs": 260,
+      "memoryMb": 104.0634765625,
+      "threadCpuMs": {
+        "empty": 248.339639,
+        "pool-spawner": 0.10686,
+        "gmain": 0.03901,
+        "gdbus": 1.908235,
+        "[pango] fontcon": 6.301042,
+        "pool-0": 0.2935,
+        "empty:disk$0": 1.242295,
+        "empty:disk$1": 1.072642,
+        "empty:disk$2": 0.641192,
+        "empty:disk$3": 0.6284620000000001
+      }
+    },
+    {
+      "firstFrameMs": 258.5142090001106,
+      "completeMs": 258.5142090001106,
+      "framesPresented": 1,
+      "startupCpuMs": 240,
+      "memoryMb": 103.1142578125,
+      "idleCpuPercent": 0,
+      "idleFrames": 0,
+      "threadCpuMs": {
+        "empty": 244.745321,
+        "pool-spawner": 0.09986,
+        "gmain": 0.04184,
+        "gdbus": 2.246833,
+        "[pango] fontcon": 6.281111,
+        "pool-0": 0.29383,
+        "empty:disk$0": 1.574794,
+        "empty:disk$1": 0.871692,
+        "empty:disk$2": 0.688823,
+        "empty:disk$3": 0.445361
+      }
+    }
+  ],
+  "rust": [
+    {
+      "firstFrameMs": 258.5414029998779,
+      "completeMs": 258.5414029998779,
+      "framesPresented": 1,
+      "startupCpuMs": 240,
+      "memoryMb": 103.4599609375,
+      "threadCpuMs": {
+        "empty": 244.311449,
+        "pool-spawner": 0.09941,
+        "gmain": 0.03727,
+        "gdbus": 1.823401,
+        "[pango] fontcon": 5.22925,
+        "pool-0": 0.290611,
+        "empty:disk$0": 1.811225,
+        "empty:disk$1": 0.871942,
+        "empty:disk$2": 0.863465,
+        "empty:disk$3": 0.456351
+      }
+    },
+    {
+      "firstFrameMs": 257.95183900022505,
+      "completeMs": 257.95183900022505,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.021484375,
+      "threadCpuMs": {
+        "empty": 244.182257,
+        "pool-spawner": 0.1081,
+        "gmain": 0.03247,
+        "gdbus": 1.791444,
+        "[pango] fontcon": 5.53624,
+        "pool-0": 0.28418,
+        "empty:disk$0": 1.857943,
+        "empty:disk$1": 0.74079,
+        "empty:disk$2": 0.725541,
+        "empty:disk$3": 0.44532099999999997
+      }
+    },
+    {
+      "firstFrameMs": 266.40489699983596,
+      "completeMs": 266.40489699983596,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.603515625,
+      "threadCpuMs": {
+        "empty": 248.285526,
+        "pool-spawner": 0.105691,
+        "gmain": 0.036261,
+        "gdbus": 1.736244,
+        "[pango] fontcon": 5.737671,
+        "pool-0": 0.296071,
+        "empty:disk$0": 1.409632,
+        "empty:disk$1": 0.9808129999999999,
+        "empty:disk$2": 0.900262,
+        "empty:disk$3": 0.35784099999999996
+      }
+    },
+    {
+      "firstFrameMs": 258.43800299978255,
+      "completeMs": 258.43800299978255,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.6103515625,
+      "threadCpuMs": {
+        "empty": 244.61755,
+        "pool-spawner": 0.10162,
+        "gmain": 0.039,
+        "gdbus": 1.823992,
+        "[pango] fontcon": 5.598,
+        "pool-0": 0.286671,
+        "empty:disk$0": 1.459841,
+        "empty:disk$1": 0.863461,
+        "empty:disk$2": 0.66388,
+        "empty:disk$3": 0.698022
+      }
+    },
+    {
+      "firstFrameMs": 257.7052010002136,
+      "completeMs": 257.7052010002136,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.59375,
+      "threadCpuMs": {
+        "empty": 245.28317,
+        "pool-spawner": 0.12992,
+        "gmain": 0.038421,
+        "gdbus": 1.747033,
+        "[pango] fontcon": 5.59091,
+        "pool-0": 0.29105,
+        "empty:disk$0": 1.399494,
+        "empty:disk$1": 1.257183,
+        "empty:disk$2": 0.650562,
+        "empty:disk$3": 0.579902
+      }
+    },
+    {
+      "firstFrameMs": 261.47444500017167,
+      "completeMs": 261.47444500017167,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 104.8017578125,
+      "threadCpuMs": {
+        "empty": 248.043445,
+        "pool-spawner": 0.12212,
+        "gmain": 0.045751,
+        "gdbus": 1.860352,
+        "[pango] fontcon": 5.601741,
+        "pool-0": 0.329091,
+        "empty:disk$0": 1.391754,
+        "empty:disk$1": 1.048853,
+        "empty:disk$2": 0.8003119999999999,
+        "empty:disk$3": 0.43873
+      }
+    },
+    {
+      "firstFrameMs": 258.99971099996566,
+      "completeMs": 258.99971099996566,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.9658203125,
+      "threadCpuMs": {
+        "empty": 245.293585,
+        "pool-spawner": 0.12012,
+        "gmain": 0.03232,
+        "gdbus": 1.749674,
+        "[pango] fontcon": 5.563821,
+        "pool-0": 0.29402,
+        "empty:disk$0": 2.268555,
+        "empty:disk$1": 0.86683,
+        "empty:disk$2": 0.546791,
+        "empty:disk$3": 0.55253
+      }
+    },
+    {
+      "firstFrameMs": 259.26585400009157,
+      "completeMs": 259.26585400009157,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.8642578125,
+      "threadCpuMs": {
+        "empty": 246.038044,
+        "pool-spawner": 0.10446,
+        "gmain": 0.03541,
+        "gdbus": 2.153734,
+        "[pango] fontcon": 5.588421,
+        "pool-0": 0.27153,
+        "empty:disk$0": 1.567654,
+        "empty:disk$1": 0.984384,
+        "empty:disk$2": 0.6686230000000001,
+        "empty:disk$3": 0.44461000000000006
+      }
+    },
+    {
+      "firstFrameMs": 259.484125,
+      "completeMs": 259.484125,
+      "framesPresented": 1,
+      "startupCpuMs": 240,
+      "memoryMb": 103.3359375,
+      "threadCpuMs": {
+        "empty": 243.589622,
+        "pool-spawner": 0.10219,
+        "gmain": 0.032141,
+        "gdbus": 1.791346,
+        "[pango] fontcon": 5.640831,
+        "pool-0": 0.288361,
+        "empty:disk$0": 1.723362,
+        "empty:disk$1": 1.053031,
+        "empty:disk$2": 0.6550900000000001,
+        "empty:disk$3": 0.29874
+      }
+    },
+    {
+      "firstFrameMs": 261.92640199995043,
+      "completeMs": 261.92640199995043,
+      "framesPresented": 1,
+      "startupCpuMs": 250,
+      "memoryMb": 103.1484375,
+      "idleCpuPercent": 0,
+      "idleFrames": 0,
+      "threadCpuMs": {
+        "empty": 247.170626,
+        "pool-spawner": 0.10352,
+        "gmain": 0.03795,
+        "gdbus": 1.869613,
+        "[pango] fontcon": 5.50951,
+        "pool-0": 0.28423,
+        "empty:disk$0": 1.6495220000000002,
+        "empty:disk$1": 0.889601,
+        "empty:disk$2": 0.627362,
+        "empty:disk$3": 0.45870999999999995
+      }
+    }
+  ],
+  "react-native-gtk": [
+    {
+      "firstFrameMs": 265.02369600009916,
+      "completeMs": 281.3246960000992,
+      "framesPresented": 2,
+      "startupCpuMs": 280,
+      "memoryMb": 125.013671875,
+      "threadCpuMs": {
+        "empty": 265.901434,
+        "pool-spawner": 0.10958,
+        "gmain": 0.04713,
+        "gdbus": 2.491373,
+        "[pango] fontcon": 5.55362,
+        "pool-0": 0.654321,
+        "JavaScript": 3.158055,
+        "hades": 0.01636,
+        "empty:disk$0": 1.7263030000000001,
+        "empty:disk$1": 0.8695620000000001,
+        "empty:disk$2": 0.933242,
+        "empty:disk$3": 0.402461
+      }
+    },
+    {
+      "firstFrameMs": 274.252882999897,
+      "completeMs": 290.51588299989703,
+      "framesPresented": 2,
+      "startupCpuMs": 280,
+      "memoryMb": 124.927734375,
+      "threadCpuMs": {
+        "empty": 267.795145,
+        "pool-spawner": 0.19043,
+        "gmain": 0.03439,
+        "gdbus": 2.996734,
+        "[pango] fontcon": 5.69178,
+        "pool-0": 0.1615,
+        "pool-1": 0.54796,
+        "JavaScript": 3.089235,
+        "hades": 0.03282,
+        "empty:disk$0": 1.653627,
+        "empty:disk$1": 0.8927020000000001,
+        "empty:disk$2": 0.857164,
+        "empty:disk$3": 0.652652
+      }
+    },
+    {
+      "firstFrameMs": 266.2735999999046,
+      "completeMs": 282.5225999999046,
+      "framesPresented": 2,
+      "startupCpuMs": 280,
+      "memoryMb": 125.0361328125,
+      "threadCpuMs": {
+        "empty": 270.898279,
+        "pool-spawner": 0.20525,
+        "gmain": 0.05211,
+        "gdbus": 2.537704,
+        "[pango] fontcon": 5.68217,
+        "pool-0": 0.36419,
+        "pool-1": 0.308171,
+        "pool-2": 0.10917,
+        "JavaScript": 3.104655,
+        "hades": 0.02668,
+        "empty:disk$0": 1.664753,
+        "empty:disk$1": 0.936422,
+        "empty:disk$2": 0.882851,
+        "empty:disk$3": 0.36480999999999997
+      }
+    },
+    {
+      "firstFrameMs": 260.86305800008773,
+      "completeMs": 277.0990580000877,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.91015625,
+      "threadCpuMs": {
+        "empty": 262.522404,
+        "pool-spawner": 0.11515,
+        "gmain": 0.04751,
+        "gdbus": 2.583267,
+        "[pango] fontcon": 5.790202,
+        "pool-0": 0.54862,
+        "JavaScript": 2.952895,
+        "hades": 0.01503,
+        "empty:disk$0": 1.892554,
+        "empty:disk$1": 0.723492,
+        "empty:disk$2": 0.9291320000000001,
+        "empty:disk$3": 0.49376200000000003
+      }
+    },
+    {
+      "firstFrameMs": 274.6215980000496,
+      "completeMs": 290.8855980000496,
+      "framesPresented": 2,
+      "startupCpuMs": 280,
+      "memoryMb": 124.6416015625,
+      "threadCpuMs": {
+        "empty": 274.239674,
+        "pool-spawner": 0.10832,
+        "gmain": 0.039771,
+        "gdbus": 2.499245,
+        "[pango] fontcon": 5.9339,
+        "pool-0": 0.543521,
+        "JavaScript": 3.190616,
+        "hades": 0.01944,
+        "empty:disk$0": 1.722363,
+        "empty:disk$1": 0.9931019999999999,
+        "empty:disk$2": 0.662511,
+        "empty:disk$3": 0.4085
+      }
+    },
+    {
+      "firstFrameMs": 271.7608379998207,
+      "completeMs": 287.9888379998207,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.8857421875,
+      "threadCpuMs": {
+        "empty": 267.65361,
+        "pool-spawner": 0.1248,
+        "gmain": 0.0466,
+        "gdbus": 2.619216,
+        "[pango] fontcon": 5.361991,
+        "pool-0": 0.564851,
+        "JavaScript": 3.117016,
+        "hades": 0.02664,
+        "empty:disk$0": 2.078411,
+        "empty:disk$1": 0.7899,
+        "empty:disk$2": 0.5607300000000001,
+        "empty:disk$3": 0.602641
+      }
+    },
+    {
+      "firstFrameMs": 261.83707999992373,
+      "completeMs": 278.0430799999237,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.3330078125,
+      "threadCpuMs": {
+        "empty": 265.751196,
+        "pool-spawner": 0.11026,
+        "gmain": 0.03557,
+        "gdbus": 2.470234,
+        "[pango] fontcon": 5.767481,
+        "pool-0": 0.528901,
+        "JavaScript": 3.144346,
+        "hades": 0.01507,
+        "empty:disk$0": 1.725264,
+        "empty:disk$1": 1.044122,
+        "empty:disk$2": 0.879772,
+        "empty:disk$3": 0.34858999999999996
+      }
+    },
+    {
+      "firstFrameMs": 264.4659640002251,
+      "completeMs": 280.6799640002251,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.2705078125,
+      "threadCpuMs": {
+        "empty": 267.627243,
+        "pool-spawner": 0.12871,
+        "gmain": 0.03005,
+        "gdbus": 2.505485,
+        "[pango] fontcon": 5.69296,
+        "pool-0": 0.589802,
+        "JavaScript": 3.023985,
+        "hades": 0.02725,
+        "empty:disk$0": 1.673422,
+        "empty:disk$1": 0.895111,
+        "empty:disk$2": 0.62107,
+        "empty:disk$3": 0.46979
+      }
+    },
+    {
+      "firstFrameMs": 266.0279089999199,
+      "completeMs": 282.3129089999199,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.1767578125,
+      "threadCpuMs": {
+        "empty": 266.42156,
+        "pool-spawner": 0.10775,
+        "gmain": 0.03499,
+        "gdbus": 2.543415,
+        "[pango] fontcon": 5.71568,
+        "pool-0": 0.557911,
+        "JavaScript": 3.156435,
+        "hades": 0.02687,
+        "empty:disk$0": 1.441223,
+        "empty:disk$1": 0.9352609999999999,
+        "empty:disk$2": 0.837831,
+        "empty:disk$3": 0.7419009999999999
+      }
+    },
+    {
+      "firstFrameMs": 265.31523699998854,
+      "completeMs": 281.44423699998856,
+      "framesPresented": 2,
+      "startupCpuMs": 270,
+      "memoryMb": 124.267578125,
+      "idleCpuPercent": 0,
+      "idleFrames": 0,
+      "threadCpuMs": {
+        "empty": 266.146773,
+        "pool-spawner": 0.11696,
+        "gmain": 0.03844,
+        "gdbus": 2.667554,
+        "[pango] fontcon": 6.061341,
+        "pool-0": 0.701321,
+        "JavaScript": 3.005985,
+        "hades": 0.02743,
+        "empty:disk$0": 1.783815,
+        "empty:disk$1": 1.258132,
+        "empty:disk$2": 0.36260099999999995,
+        "empty:disk$3": 0.20145000000000002
+      }
+    }
+  ],
+  "gtkx": [
+    {
+      "firstFrameMs": 375.4217010002136,
+      "completeMs": 375.4217010002136,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 191.888671875,
+      "threadCpuMs": {
+        "node-MainThread": 339.658985,
+        "DelayedTaskSche": 0.11367,
+        "node-V8Worker": 16.393915,
+        "SignalInspector": 0.01342,
+        "pool-spawner": 0.13327,
+        "gmain": 0.04032,
+        "gdbus": 2.127553,
+        "[pango] fontcon": 5.774372,
+        "pool-0": 6.344032,
+        "node:disk$0": 1.819586,
+        "node:disk$1": 0.899952,
+        "node:disk$2": 0.539952,
+        "node:disk$3": 0.45847000000000004
+      }
+    },
+    {
+      "firstFrameMs": 376.70942999982833,
+      "completeMs": 376.70942999982833,
+      "framesPresented": 1,
+      "startupCpuMs": 370,
+      "memoryMb": 192.10546875,
+      "threadCpuMs": {
+        "node-MainThread": 341.050333,
+        "DelayedTaskSche": 0.12121,
+        "node-V8Worker": 17.132675,
+        "SignalInspector": 0.01499,
+        "pool-spawner": 0.12067,
+        "gmain": 0.0563,
+        "gdbus": 2.164444,
+        "[pango] fontcon": 5.44513,
+        "pool-0": 6.360982,
+        "node:disk$0": 1.540164,
+        "node:disk$1": 0.936191,
+        "node:disk$2": 0.608682,
+        "node:disk$3": 0.408841
+      }
+    },
+    {
+      "firstFrameMs": 364.8851710000038,
+      "completeMs": 364.8851710000038,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 190.939453125,
+      "threadCpuMs": {
+        "node-MainThread": 337.301849,
+        "DelayedTaskSche": 0.11076,
+        "node-V8Worker": 16.070069,
+        "SignalInspector": 0.01403,
+        "pool-spawner": 0.1235,
+        "gmain": 0.04623,
+        "gdbus": 2.098317,
+        "[pango] fontcon": 5.65915,
+        "pool-0": 5.3041,
+        "node:disk$0": 1.556575,
+        "node:disk$1": 0.899891,
+        "node:disk$2": 0.686111,
+        "node:disk$3": 0.563271
+      }
+    },
+    {
+      "firstFrameMs": 374.9301630001068,
+      "completeMs": 374.9301630001068,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 192.111328125,
+      "threadCpuMs": {
+        "node-MainThread": 341.218224,
+        "DelayedTaskSche": 0.10887,
+        "node-V8Worker": 17.951217,
+        "SignalInspector": 0.01567,
+        "pool-spawner": 0.10936,
+        "gmain": 0.0554,
+        "gdbus": 2.144943,
+        "[pango] fontcon": 5.740442,
+        "pool-0": 6.370413,
+        "node:disk$0": 1.181141,
+        "node:disk$1": 0.8781399999999999,
+        "node:disk$2": 0.77206,
+        "node:disk$3": 0.49661
+      }
+    },
+    {
+      "firstFrameMs": 371.0455720000267,
+      "completeMs": 371.0455720000267,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 190.7197265625,
+      "threadCpuMs": {
+        "node-MainThread": 339.471223,
+        "DelayedTaskSche": 0.11033,
+        "node-V8Worker": 16.542348,
+        "SignalInspector": 0.018361,
+        "pool-spawner": 0.13173,
+        "gmain": 0.05699,
+        "gdbus": 2.173585,
+        "[pango] fontcon": 5.65787,
+        "pool-0": 6.284212,
+        "node:disk$0": 1.434602,
+        "node:disk$1": 0.922521,
+        "node:disk$2": 0.680651,
+        "node:disk$3": 0.676291
+      }
+    },
+    {
+      "firstFrameMs": 368.03953599977496,
+      "completeMs": 368.03953599977496,
+      "framesPresented": 1,
+      "startupCpuMs": 370,
+      "memoryMb": 191.0419921875,
+      "threadCpuMs": {
+        "node-MainThread": 340.222255,
+        "DelayedTaskSche": 0.11332,
+        "node-V8Worker": 17.372943,
+        "SignalInspector": 0.01502,
+        "pool-spawner": 0.31414,
+        "gmain": 0.20808,
+        "gdbus": 2.216986,
+        "[pango] fontcon": 5.671189,
+        "pool-0": 6.232551,
+        "node:disk$0": 1.462294,
+        "node:disk$1": 0.768481,
+        "node:disk$2": 0.928002,
+        "node:disk$3": 0.55874
+      }
+    },
+    {
+      "firstFrameMs": 368.98569099998474,
+      "completeMs": 368.98569099998474,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 190.7392578125,
+      "threadCpuMs": {
+        "node-MainThread": 335.352303,
+        "DelayedTaskSche": 0.11446,
+        "node-V8Worker": 16.390558,
+        "SignalInspector": 0.01374,
+        "pool-spawner": 0.13274,
+        "gmain": 0.05097,
+        "gdbus": 2.188224,
+        "[pango] fontcon": 5.69957,
+        "pool-0": 6.164541,
+        "node:disk$0": 1.599043,
+        "node:disk$1": 0.7839320000000001,
+        "node:disk$2": 0.776171,
+        "node:disk$3": 0.424581
+      }
+    },
+    {
+      "firstFrameMs": 369.69384200000763,
+      "completeMs": 369.69384200000763,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 191.6240234375,
+      "threadCpuMs": {
+        "node-MainThread": 341.039697,
+        "DelayedTaskSche": 0.117541,
+        "node-V8Worker": 16.32673,
+        "SignalInspector": 0.01412,
+        "pool-spawner": 0.10662,
+        "gmain": 0.05427,
+        "gdbus": 2.120725,
+        "[pango] fontcon": 5.82243,
+        "pool-0": 6.276141,
+        "node:disk$0": 1.829683,
+        "node:disk$1": 0.888102,
+        "node:disk$2": 0.5296420000000001,
+        "node:disk$3": 0.47931100000000004
+      }
+    },
+    {
+      "firstFrameMs": 371.7426859998703,
+      "completeMs": 371.7426859998703,
+      "framesPresented": 1,
+      "startupCpuMs": 360,
+      "memoryMb": 191.9560546875,
+      "threadCpuMs": {
+        "node-MainThread": 343.204188,
+        "DelayedTaskSche": 0.11294,
+        "node-V8Worker": 16.501492000000002,
+        "SignalInspector": 0.01667,
+        "pool-spawner": 0.140971,
+        "gmain": 0.03856,
+        "gdbus": 2.248795,
+        "[pango] fontcon": 5.3761,
+        "pool-0": 6.088891,
+        "node:disk$0": 1.4201819999999998,
+        "node:disk$1": 0.857533,
+        "node:disk$2": 0.841773,
+        "node:disk$3": 0.527841
+      }
+    },
+    {
+      "firstFrameMs": 371.6599109997749,
+      "completeMs": 371.6599109997749,
+      "framesPresented": 1,
+      "startupCpuMs": 370,
+      "memoryMb": 190.716796875,
+      "idleCpuPercent": 0,
+      "idleFrames": 0,
+      "threadCpuMs": {
+        "node-MainThread": 344.575884,
+        "DelayedTaskSche": 0.10762,
+        "node-V8Worker": 16.525530999999997,
+        "SignalInspector": 0.02019,
+        "pool-spawner": 0.12724,
+        "gmain": 0.04054,
+        "gdbus": 2.078882,
+        "[pango] fontcon": 5.76092,
+        "pool-0": 6.148731,
+        "node:disk$0": 1.427043,
+        "node:disk$1": 1.058624,
+        "node:disk$2": 0.5755509999999999,
+        "node:disk$3": 0.593762
+      }
+    }
+  ]
+}

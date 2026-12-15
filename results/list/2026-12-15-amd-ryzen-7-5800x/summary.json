@@ -1,0 +1,190 @@
+{
+  "looks": {
+    "c": {
+      "differingPixels": 0,
+      "same": true
+    },
+    "rust": {
+      "differingPixels": 0,
+      "same": true
+    },
+    "react-native-gtk": {
+      "differingPixels": 7,
+      "same": true
+    },
+    "gtkx": {
+      "differingPixels": 0,
+      "same": true
+    }
+  },
+  "summary": {
+    "c": {
+      "firstFrameMs": {
+        "median": 326.30609449982643,
+        "p25": 324.3893564999103,
+        "p75": 327.5911825000048
+      },
+      "completeMs": {
+        "median": 326.30609449982643,
+        "p25": 324.3893564999103,
+        "p75": 327.5911825000048
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 330,
+        "p25": 330,
+        "p75": 330
+      },
+      "memoryMb": {
+        "median": 111.06396484375,
+        "p25": 110.40380859375,
+        "p75": 111.42822265625
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 0.0313720703125,
+        "runtimeMb": 0,
+        "appMb": 0.0313720703125
+      }
+    },
+    "rust": {
+      "firstFrameMs": {
+        "median": 326.10588400006293,
+        "p25": 323.8015584999323,
+        "p75": 327.3028424998522
+      },
+      "completeMs": {
+        "median": 326.10588400006293,
+        "p25": 323.8015584999323,
+        "p75": 327.3028424998522
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 330,
+        "p25": 330,
+        "p75": 330
+      },
+      "memoryMb": {
+        "median": 112.36083984375,
+        "p25": 111.9970703125,
+        "p75": 112.593994140625
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 0.65386962890625,
+        "runtimeMb": 0,
+        "appMb": 0.65386962890625
+      }
+    },
+    "react-native-gtk": {
+      "firstFrameMs": {
+        "median": 267.7972079999447,
+        "p25": 265.3627887499332,
+        "p75": 268.46319950008393
+      },
+      "completeMs": {
+        "median": 823.6692079999448,
+        "p25": 821.1896142499447,
+        "p75": 825.6043905000687
+      },
+      "framesPresented": {
+        "median": 12,
+        "p25": 12,
+        "p75": 12
+      },
+      "startupCpuMs": {
+        "median": 410,
+        "p25": 410,
+        "p75": 420
+      },
+      "memoryMb": {
+        "median": 134.9453125,
+        "p25": 134.759033203125,
+        "p75": 135.07275390625
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 21.594944953918457,
+        "runtimeMb": 19.1483154296875,
+        "appMb": 2.446629524230957
+      }
+    },
+    "gtkx": {
+      "firstFrameMs": {
+        "median": 558.9299660000801,
+        "p25": 554.257082750082,
+        "p75": 560.765546500206
+      },
+      "completeMs": {
+        "median": 558.9299660000801,
+        "p25": 554.257082750082,
+        "p75": 560.765546500206
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 660,
+        "p25": 652.5,
+        "p75": 660
+      },
+      "memoryMb": {
+        "median": 226.73974609375,
+        "p25": 226.221435546875,
+        "p75": 227.14697265625
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 151.3882656097412,
+        "runtimeMb": 148.21978759765625,
+        "appMb": 3.168478012084961
+      }
+    }
+  }
+}
