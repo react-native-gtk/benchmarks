@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node harness/build.mts",
     "bench": "node harness/run.mts",
+    "results": "node harness/results.mts",
     "typecheck": "tsc"
   },
   "devDependencies": {

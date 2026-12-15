@@ -14,7 +14,8 @@
  *          in the last run only: an idle app's CPU time hardly varies, and
  *          measuring it in every run would take most of the time.
  * --save   Writes the results to results/<app>/<date>-<label>, to publish,
- *          rather than build/results/<app>.
+ *          rather than build/results/<app>, each with its page, and the
+ *          README's results, from each app's latest.
  * --label  Names the machine in --save's directory (default: its CPU).
  */
 
@@ -32,6 +33,7 @@ import {cpuMs, pssMb, threadCpuMs} from './measure/process.ts';
 import {type Size, prefixSize} from './measure/size.ts';
 import {flag, listOption, option} from './options.ts';
 import {type AppTask, BUILD_DIR, RESULTS_DIR, appPaths, appTask, listApps} from './paths.ts';
+import {publish} from './publish.ts';
 import {type Run, summarize, table} from './report.ts';
 
 const RUNS = Number(option('runs') ?? 10);
@@ -151,7 +153,6 @@ async function benchmark(app: string, implementations: Implementation[]) {
     write('machine.json', {...system, frameworks: frameworks(app)});
     write('runs.json', runs);
     write('summary.json', {looks, summary});
-    fs.writeFileSync(path.join(dir, 'summary.md'), `${markdown}\n`);
     console.log(`\n${app}, median [middle half] of ${RUNS} runs, difference from C:\n\n${markdown}\n\n${dir}`);
   } finally {
     automation.close();
@@ -161,4 +162,7 @@ async function benchmark(app: string, implementations: Implementation[]) {
 const implementations = implementationsNamed(listOption('impl'));
 for (const app of listOption('app') ?? listApps()) {
   await benchmark(app, implementations);
+}
+if (flag('save') && !flag('looks')) {
+  publish();
 }
