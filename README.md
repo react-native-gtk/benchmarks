@@ -44,9 +44,9 @@ caches. Builds are release builds. [How each is measured, precisely](results/REA
 
 ## Results
 
-Measured on 2026-12-15, on an AMD Ryzen 7 5800X with an AMD Radeon RX 6600-series GPU (Navi 23,
+Measured on 2026-12-20, on an AMD Ryzen 7 5800X with an AMD Radeon RX 6600-series GPU (Navi 23,
 amdgpu), 16 GB of memory, Fedora 45 (Silverblue, kernel 7.3.8), GTK 4.24.2, libadwaita 1.10.0,
-Mutter 51.2 and Mesa 26.2.8.
+Mutter 51.2 and Mesa 26.3.2.
 
 <!-- results -->
 
@@ -58,11 +58,11 @@ The time from launching the app until its window is complete and it has finished
 
 | App | C | Rust | React Native GTK | GTKX |
 | --- | --- | --- | --- | --- |
-| Empty | 263 ms | 259 ms | 282 ms | 371 ms |
-| Settings | 437 ms | 437 ms | 447 ms | 554 ms |
-| List | 326 ms | 326 ms | 824 ms | 559 ms |
-| Sort | 348 ms | 359 ms | 824 ms | 616 ms |
-| Updates | 383 ms | 381 ms | 404 ms | 493 ms |
+| Empty | 239 ms | 241 ms | 260 ms | 354 ms |
+| Settings | 398 ms | 394 ms | 401 ms | 520 ms |
+| List | 298 ms | 298 ms | 794 ms | 573 ms |
+| Sort | 323 ms | 333 ms | 796 ms | 632 ms |
+| Updates | 343 ms | 343 ms | 363 ms | 459 ms |
 
 ### Memory
 
@@ -70,23 +70,23 @@ The memory the app uses once started, or once it has done its task, counting its
 
 | App | C | Rust | React Native GTK | GTKX |
 | --- | --- | --- | --- | --- |
-| Empty | 104 MiB | 104 MiB | 125 MiB | 191 MiB |
-| Settings | 110 MiB | 110 MiB | 130 MiB | 197 MiB |
-| List | 111 MiB | 112 MiB | 135 MiB | 227 MiB |
-| Sort | 127 MiB | 138 MiB | 150 MiB | 317 MiB |
-| Updates | 108 MiB | 108 MiB | 136 MiB | 208 MiB |
+| Empty | 106 MiB | 106 MiB | 125 MiB | 194 MiB |
+| Settings | 110 MiB | 110 MiB | 130 MiB | 201 MiB |
+| List | 113 MiB | 114 MiB | 136 MiB | 237 MiB |
+| Sort | 128 MiB | 139 MiB | 150 MiB | 325 MiB |
+| Updates | 108 MiB | 108 MiB | 137 MiB | 212 MiB |
 
 ### Size
 
-What the app installs on top of the system's GTK and libadwaita. Of that, the runtime each ships: React Native GTK 19.15 MiB, GTKX 148.22 MiB.
+What the app installs on top of the system's GTK and libadwaita. Of that, the runtime each ships: React Native GTK 18.47 MiB, GTKX 149.09 MiB.
 
 | App | C | Rust | React Native GTK | GTKX |
 | --- | --- | --- | --- | --- |
-| Empty | 0.01 MiB | 0.54 MiB | 21.58 MiB | 151.28 MiB |
-| Settings | 0.01 MiB | 0.56 MiB | 21.58 MiB | 151.28 MiB |
-| List | 0.03 MiB | 0.65 MiB | 21.59 MiB | 151.39 MiB |
-| Sort | 0.03 MiB | 0.68 MiB | 21.60 MiB | 151.39 MiB |
-| Updates | 0.01 MiB | 0.56 MiB | 21.58 MiB | 151.28 MiB |
+| Empty | 0.01 MiB | 0.54 MiB | 21.51 MiB | 152.27 MiB |
+| Settings | 0.01 MiB | 0.56 MiB | 21.51 MiB | 152.27 MiB |
+| List | 0.03 MiB | 0.65 MiB | 21.52 MiB | 152.38 MiB |
+| Sort | 0.03 MiB | 0.68 MiB | 21.53 MiB | 152.39 MiB |
+| Updates | 0.01 MiB | 0.56 MiB | 21.51 MiB | 152.27 MiB |
 
 ### Tasks
 
@@ -94,11 +94,11 @@ How long the work an app does by itself takes, and the CPU time it uses for it.
 
 | Task | C | Rust | React Native GTK | GTKX |
 | --- | --- | --- | --- | --- |
-| Sort, time | 113 ms | 86 ms | 215 ms | 288 ms |
-| Sort, CPU time | 110 ms | 80 ms | 210 ms | 425 ms |
-| Updates, CPU time | 450 ms | 450 ms | 385 ms | 540 ms |
+| Sort, time | 111 ms | 83 ms | 211 ms | 295 ms |
+| Sort, CPU time | 110 ms | 80 ms | 210 ms | 440 ms |
+| Updates, CPU time | 445 ms | 440 ms | 370 ms | 560 ms |
 
-Each app's full results, with how much the runs vary, the difference from C, the first frame, the CPU time to start and when idle, and every run: [Empty](results/empty/2026-12-15-amd-ryzen-7-5800x), [Settings](results/settings/2026-12-15-amd-ryzen-7-5800x), [List](results/list/2026-12-15-amd-ryzen-7-5800x), [Sort](results/sort/2026-12-15-amd-ryzen-7-5800x), [Updates](results/updates/2026-12-15-amd-ryzen-7-5800x).
+Each app's full results, with how much the runs vary, the difference from C, the first frame, the CPU time to start and when idle, and every run: [Empty](results/empty/2026-12-20-amd-ryzen-7-5800x), [Settings](results/settings/2026-12-20-amd-ryzen-7-5800x), [List](results/list/2026-12-20-amd-ryzen-7-5800x), [Sort](results/sort/2026-12-20-amd-ryzen-7-5800x), [Updates](results/updates/2026-12-20-amd-ryzen-7-5800x).
 
 <!-- /results -->
 
