@@ -14,7 +14,7 @@ anything of its own.
 | --- | --- |
 | `c` | libadwaita's C API, the window built in code when the application activates |
 | `rust` | gtk-rs and libadwaita-rs, with their builders |
-| `react-native-gtk` | `ToolbarView` and `HeaderBar` from `@react-native-gtk/adwaita`, the window from `app.json` |
+| `react-native-gtk` | `ToolbarView` and `HeaderBar` from `@react-native-gtk/widgets`, the window from `app.json` |
 | `gtkx` | GTKX's `AdwApplication`, `AdwApplicationWindow`, `AdwToolbarView` and `AdwHeaderBar` elements |
 
 Each is an application of its own, with its own application ID,

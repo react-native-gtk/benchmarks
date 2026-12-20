@@ -6,19 +6,19 @@
     "build": "react-native build-gtk"
   },
   "dependencies": {
-    "@react-native-gtk/adwaita": "0.89.0-alpha.2",
-    "@react-native-gtk/gtk": "0.89.0-alpha.2",
+    "@react-native-gtk/gtk": "0.89.0-alpha.3",
+    "@react-native-gtk/widgets": "0.89.0-alpha.3",
     "react": "19.3.0",
-    "react-native": "0.89.0"
+    "react-native": "0.89.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.25.0",
     "@react-native-community/cli": "21.1.2",
-    "@react-native/community-cli-plugin": "0.89.0",
-    "@react-native/metro-config": "0.89.0",
-    "@react-native/typescript-config": "0.89.0",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
     "@types/react": "^19.2.0",
     "typescript": "^6.0.3"
   }

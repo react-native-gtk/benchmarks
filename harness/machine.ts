@@ -83,7 +83,7 @@ export function frameworks(app: string) {
     rust: crateVersions(path.join(rust, 'Cargo.lock'), ['gtk4', 'libadwaita', 'glib']),
     'react-native-gtk': lockedVersions(path.join(reactNativeGtk, 'package-lock.json'), [
       '@react-native-gtk/gtk',
-      '@react-native-gtk/adwaita',
+      '@react-native-gtk/widgets',
       '@react-native-gtk/host-linux-x64',
       'react-native',
       'react',

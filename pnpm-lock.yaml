@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@react-native-gtk/automation':
-        specifier: 0.89.0-alpha.2
-        version: 0.89.0-alpha.2
+        specifier: 0.89.0-alpha.3
+        version: 0.89.0-alpha.3
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -29,13 +29,13 @@ importers:
 
 packages:
 
-  '@react-native-gtk/automation-linux-x64@0.89.0-alpha.2':
-    resolution: {integrity: sha512-Qipch3r7qVwSwZT6q9Tc4GhTo9Q3prmhWWz8/UnLAikcJU90jHAA0GjP+r6Pi+pFu9OAjFInTLzTL27Jl849XA==}
+  '@react-native-gtk/automation-linux-x64@0.89.0-alpha.3':
+    resolution: {integrity: sha512-EMhn9dtLPSTVgPbSoDxucs7PZf5jozRipbBHWm3pFVFAHe5TIDM61mfDeiZTOt3k6yu4KiX0ttF3ottBnvEsSQ==}
     cpu: [x64]
     os: [linux]
 
-  '@react-native-gtk/automation@0.89.0-alpha.2':
-    resolution: {integrity: sha512-5iLc3U/QvUIfDP9i4q/897cO31IAg/+B5y7+OaBVxt0DlY0JXHl37UBoyd7MxOjPmI63OiUVNs0LxfgmKgfUAw==}
+  '@react-native-gtk/automation@0.89.0-alpha.3':
+    resolution: {integrity: sha512-Gj5/inXLAQ3rtTOlgnloztDAkScEwfIZKNJi3ufWHfocQl5UKx6lgWCK0I8QeptwVi50hds5rwcDVAuwf6OAnQ==}
     hasBin: true
 
   '@types/node@26.6.12':
@@ -66,14 +66,14 @@ packages:
 
 snapshots:
 
-  '@react-native-gtk/automation-linux-x64@0.89.0-alpha.2':
+  '@react-native-gtk/automation-linux-x64@0.89.0-alpha.3':
     optional: true
 
-  '@react-native-gtk/automation@0.89.0-alpha.2':
+  '@react-native-gtk/automation@0.89.0-alpha.3':
     dependencies:
       commander: 15.1.0
     optionalDependencies:
-      '@react-native-gtk/automation-linux-x64': 0.89.0-alpha.2
+      '@react-native-gtk/automation-linux-x64': 0.89.0-alpha.3
 
   '@types/node@26.6.12':
     dependencies:

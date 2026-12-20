@@ -4,7 +4,7 @@ import {
   PreferencesGroup,
   PreferencesPage,
   ToolbarView,
-} from '@react-native-gtk/adwaita';
+} from '@react-native-gtk/widgets';
 import {useEffect, useState} from 'react';
 
 const ROWS = 20;

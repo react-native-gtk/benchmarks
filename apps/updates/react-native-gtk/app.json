@@ -4,6 +4,6 @@
   "version": "0.1.0",
   "gtk": {
     "applicationId": "dev.reactnativegtk.Benchmarks.Updates.ReactNativeGtk",
-    "window": {"width": 800, "height": 600}
+    "window": {"width": 800, "height": 600, "titleBar": false}
   }
 }
