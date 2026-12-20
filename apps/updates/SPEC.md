@@ -26,7 +26,7 @@ first until it went quiet after the last. How long they take is the timer's.
 | --- | --- |
 | `c` | libadwaita's C API, the rows built in a loop; a `GSource` timer sets each row's subtitle |
 | `rust` | gtk-rs and libadwaita-rs, with their builders; a `glib` timer sets each row's subtitle |
-| `react-native-gtk` | `PreferencesPage`, `PreferencesGroup` and `ActionRow` from `@react-native-gtk/adwaita`, rendered from the count of updates, which `setInterval` keeps in React state |
+| `react-native-gtk` | `PreferencesPage`, `PreferencesGroup` and `ActionRow` from `@react-native-gtk/widgets`, rendered from the count of updates, which `setInterval` keeps in React state |
 | `gtkx` | GTKX's `AdwPreferencesPage`, `AdwPreferencesGroup` and `AdwActionRow` elements, rendered from the count of updates, which `setInterval` keeps in React state |
 
 Each is an application of its own, with its own application ID,

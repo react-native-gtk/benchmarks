@@ -1,4 +1,4 @@
-import {HeaderBar, Text, ToolbarView} from '@react-native-gtk/adwaita';
+import {HeaderBar, Text, ToolbarView} from '@react-native-gtk/widgets';
 import {
   BriefcaseIcon,
   ClockIcon,

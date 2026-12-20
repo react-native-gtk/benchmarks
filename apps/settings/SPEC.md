@@ -18,7 +18,7 @@ description.
 | --- | --- |
 | `c` | libadwaita's C API, the rows built in a loop when the application activates |
 | `rust` | gtk-rs and libadwaita-rs, with their builders, the rows built in a loop |
-| `react-native-gtk` | `PreferencesPage`, `PreferencesGroup` and `SwitchRow` from `@react-native-gtk/adwaita`, rendered from arrays, each switch's value in React state |
+| `react-native-gtk` | `PreferencesPage`, `PreferencesGroup` and `SwitchRow` from `@react-native-gtk/widgets`, rendered from arrays, each switch's value in React state |
 | `gtkx` | GTKX's `AdwPreferencesPage`, `AdwPreferencesGroup` and `AdwSwitchRow` elements, rendered from arrays, each switch's value in React state |
 
 The React implementations keep the switches' values in state, as an app that reads its settings

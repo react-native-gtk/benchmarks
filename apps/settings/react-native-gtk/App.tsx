@@ -4,7 +4,7 @@ import {
   PreferencesPage,
   SwitchRow,
   ToolbarView,
-} from '@react-native-gtk/adwaita';
+} from '@react-native-gtk/widgets';
 import {useState} from 'react';
 
 const GROUPS = 5;
