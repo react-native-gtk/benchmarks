@@ -1,0 +1,250 @@
+{
+  "looks": {
+    "c": {
+      "differingPixels": 0,
+      "same": true
+    },
+    "rust": {
+      "differingPixels": 0,
+      "same": true
+    },
+    "react-native-gtk": {
+      "differingPixels": 0,
+      "same": true
+    },
+    "gtkx": {
+      "differingPixels": 0,
+      "same": true
+    }
+  },
+  "summary": {
+    "c": {
+      "firstFrameMs": {
+        "median": 322.5779515000582,
+        "p25": 319.585496999979,
+        "p75": 324.99434274995326
+      },
+      "completeMs": {
+        "median": 322.5779515000582,
+        "p25": 319.585496999979,
+        "p75": 324.99434274995326
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 330,
+        "p25": 330,
+        "p75": 330
+      },
+      "taskMs": {
+        "median": 111.039,
+        "p25": 110.75,
+        "p75": 112.19775
+      },
+      "taskCpuMs": {
+        "median": 110,
+        "p25": 110,
+        "p75": 110
+      },
+      "taskFrames": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "memoryMb": {
+        "median": 128.05859375,
+        "p25": 127.79248046875,
+        "p75": 128.336669921875
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 0.032135009765625,
+        "runtimeMb": 0,
+        "appMb": 0.032135009765625
+      }
+    },
+    "rust": {
+      "firstFrameMs": {
+        "median": 333.27132299995424,
+        "p25": 331.67178999996185,
+        "p75": 334.4777995001077
+      },
+      "completeMs": {
+        "median": 333.27132299995424,
+        "p25": 331.67178999996185,
+        "p75": 334.4777995001077
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 340,
+        "p25": 340,
+        "p75": 340
+      },
+      "taskMs": {
+        "median": 82.69,
+        "p25": 82.43525,
+        "p75": 84.298
+      },
+      "taskCpuMs": {
+        "median": 80,
+        "p25": 80,
+        "p75": 80
+      },
+      "taskFrames": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "memoryMb": {
+        "median": 139.203125,
+        "p25": 138.998291015625,
+        "p75": 139.478271484375
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 0.6778411865234375,
+        "runtimeMb": 0,
+        "appMb": 0.6778411865234375
+      }
+    },
+    "react-native-gtk": {
+      "firstFrameMs": {
+        "median": 248.83065850007534,
+        "p25": 248.49635825008153,
+        "p75": 250.95400599992274
+      },
+      "completeMs": {
+        "median": 795.5844870001077,
+        "p25": 794.5418655000329,
+        "p75": 799.2527559999228
+      },
+      "framesPresented": {
+        "median": 12,
+        "p25": 12,
+        "p75": 12
+      },
+      "startupCpuMs": {
+        "median": 430,
+        "p25": 430,
+        "p75": 430
+      },
+      "taskMs": {
+        "median": 211.1155,
+        "p25": 210.6495,
+        "p75": 211.914
+      },
+      "taskCpuMs": {
+        "median": 210,
+        "p25": 210,
+        "p75": 210
+      },
+      "taskFrames": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "memoryMb": {
+        "median": 150.4453125,
+        "p25": 150.1826171875,
+        "p75": 150.674072265625
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 21.52549648284912,
+        "runtimeMb": 18.468658447265625,
+        "appMb": 3.056838035583496
+      }
+    },
+    "gtkx": {
+      "firstFrameMs": {
+        "median": 631.6830939999819,
+        "p25": 627.0998962500096,
+        "p75": 640.1530097500086
+      },
+      "completeMs": {
+        "median": 631.6830939999819,
+        "p25": 627.0998962500096,
+        "p75": 640.1530097500086
+      },
+      "framesPresented": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "startupCpuMs": {
+        "median": 780,
+        "p25": 770,
+        "p75": 780
+      },
+      "taskMs": {
+        "median": 294.89599999999996,
+        "p25": 292.101,
+        "p75": 298.78225
+      },
+      "taskCpuMs": {
+        "median": 440,
+        "p25": 432.5,
+        "p75": 447.5
+      },
+      "taskFrames": {
+        "median": 1,
+        "p25": 1,
+        "p75": 1
+      },
+      "memoryMb": {
+        "median": 325.46728515625,
+        "p25": 324.9248046875,
+        "p75": 325.634033203125
+      },
+      "idleCpuPercent": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "idleFrames": {
+        "median": 0,
+        "p25": 0,
+        "p75": 0
+      },
+      "size": {
+        "totalMb": 152.38525390625,
+        "runtimeMb": 149.08738708496094,
+        "appMb": 3.2978668212890625
+      }
+    }
+  }
+}
